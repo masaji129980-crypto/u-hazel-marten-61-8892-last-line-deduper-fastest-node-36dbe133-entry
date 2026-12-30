@@ -34,8 +34,11 @@ const seen = new Set<string>();
 const kept: string[] = [];
 for (let i = lines.length - 1; i >= 0; i--) {
   const line = lines[i];
-  if (!seen.has(line)) {
-    seen.add(line);
+  // One Set lookup per line instead of two: add() inserts only when the
+  // line is new, so a size change means this is its last occurrence.
+  const before = seen.size;
+  seen.add(line);
+  if (seen.size !== before) {
     kept.push(line);
   }
 }
